@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="emptyInput"></div>
+    <input type="number" id="purchaseAmount" placeholder="Enter original price of what you purchase">
+    <button onclick="showPrice()">Show Price</button>
+    <p id="discount">your discount will show here...</p>
+    <div id="priceToPay"></div>
+</body>
+<script>
+    //alert('working!')
+    function showPrice() {
+        const purchasePrice = Number(purchaseAmount.value)
+        //const discountPrice = purchasePrice*5/100
+        if ( purchasePrice == ''){
+            emptyInput.style.display = 'block'
+            emptyInput.innerHTML = 'fill in your purchase price'
+        }else if (purchasePrice <=5000 ) {
+            emptyInput.style.display = 'none'
+            discount.innerHTML = 'No Discount on your purchase'
+            priceToPay.innerHTML = `you are to pay ${purchasePrice}`
+        }else if (purchasePrice >=5000 && purchasePrice <= 10000){
+            if(purchasePrice*5/100 ) {
+                emptyInput.style.display = 'none'
+                discount.innerHTML = `Your discount is ${purchasePrice*5/100}`
+                priceToPay.innerHTML = `you are to pay ${purchasePrice - purchasePrice*5/100}`
+            }
+        }else if (purchasePrice >=10001 && purchasePrice <= 20000){
+            if(purchasePrice*10/100 ) {
+                emptyInput.style.display = 'none'
+                discount.innerHTML = `Your discount is ${purchasePrice*10/100}`
+                priceToPay.innerHTML = `you are to pay ${purchasePrice - purchasePrice*10/100}`
+            }
+        }else if (purchasePrice >= 20001){
+            if(purchasePrice*15/100 ) {
+                emptyInput.style.display = 'none'
+                discount.innerHTML = `Your discount is ${purchasePrice*15/100}`
+                priceToPay.innerHTML = `you are to pay ${purchasePrice - purchasePrice*15/100}`
+            }
+        }else {
+            purchasePrice = ''
+        }
+        
+    }
+</script>
+</html>
+<!-- //priceToPay.innerHTML = 'your price is' -->
